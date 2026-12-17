@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Tập Tiếng Anh AI: Present Perfect & Gerunds / To-Infinitives</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f8fafc; }
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">AI</div>
+        <div>
+          <h1 class="font-bold text-slate-900 leading-tight text-base sm:text-lg">English Grammar Studio</h1>
+          <p class="text-xs text-slate-500">Present Perfect • Gerunds & To-Infinitives</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span id="bankCountBadge" class="px-2.5 py-1 bg-indigo-50 text-indigo-700 font-semibold rounded-full border border-indigo-100">Kho: 80 câu</span>
+        <span id="doneCountBadge" class="px-2.5 py-1 bg-emerald-50 text-emerald-700 font-semibold rounded-full border border-emerald-100">Đã làm: 0 câu</span>
+        <button onclick="goHome()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-lg transition">Trang chủ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- SCREEN 1: HOME / SETTINGS -->
+    <section id="homeScreen" class="fade-in space-y-6">
+      <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3 py-1 bg-white/15 backdrop-blur rounded-full text-xs font-semibold mb-3">Hệ thống tạo đề thông minh + AI Tutor</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Luyện tập Ngữ pháp Tiếng Anh</h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+            Mỗi lượt làm gồm <strong>20 câu hỏi ngẫu nhiên</strong> đa dạng độ khó (Dễ – Trung bình – Khó), tự động tránh trùng lặp với các đề trước và có AI phân tích lỗi sai chi tiết.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Quiz Configuration -->
+        <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+            <span>⚙️</span> Thiết lập đề thi mới
+          </h3>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Chuyên đề</label>
+              <select id="topicSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="all">Cả hai chuyên đề (Trộn đều)</option>
+                <option value="pp">Chỉ The Present Perfect Tense</option>
+                <option value="gerund">Chỉ Gerunds & To-Infinitives</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Mức độ khó</label>
+              <select id="levelSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="mixed">Đa dạng (Dễ + Trung bình + Khó)</option>
+                <option value="easy">Cơ bản (Chỉ câu Dễ)</option>
+                <option value="medium">Trung bình</option>
+                <option value="hard">Nâng cao (Trung bình + Khó)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Dạng câu hỏi</label>
+              <select id="typeSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="all">Hỗn hợp (Trắc nghiệm + Điền từ)</option>
+                <option value="mc">Chỉ Trắc nghiệm</option>
+                <option value="fill">Chỉ Điền từ / Chia động từ</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Số lượng câu / đề</label>
+              <select id="countSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="20" selected>20 câu (Chuẩn)</option>
+                <option value="10">10 câu (Nhanh)</option>
+                <option value="30">30 câu (Chuyên sâu)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <input type="checkbox" id="instantMode" class="w-4 h-4 text-indigo-600 rounded border-slate-300" />
+            <label for="instantMode" class="text-sm text-slate-700">Chế độ học nhanh: Hiện đáp án & giải thích ngay sau mỗi câu</label>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="startQuiz()" class="flex-1 sm:flex-none px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition cursor-pointer">
+              🚀 Bắt đầu làm đề mới
+            </button>
+            <button onclick="resetHistory()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-xl transition cursor-pointer">
+              Làm mới lịch sử câu đã làm
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Integration Panel -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-slate-900 flex items-center gap-2"><span>✨</span> Tích hợp Gemini AI</h3>
+              <span id="aiStatusDot" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Offline AI</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              Hệ thống luôn có <strong>AI Đánh giá Offline</strong> miễn phí. Nếu muốn <strong>AI nhận xét chuyên sâu 1-1</strong> và <strong>sinh thêm đề mới vô hạn</strong>, hãy nhập Gemini API Key (lấy miễn phí tại <em>aistudio.google.com</em>).
+            </p>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Gemini API Key (lưu tại máy bạn)</label>
+              <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+            <div class="flex gap-2">
+              <button onclick="saveApiKey()" class="flex-1 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg transition">Lưu Key</button>
+              <button onclick="clearApiKey()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium rounded-lg transition">Xóa</button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100">
+            <button id="btnAiGen" onclick="generateWithAI()" class="w-full py-2.5 px-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+              <span>🤖</span> AI Sinh 20 câu mới tinh vào kho
+            </button>
+            <p id="aiGenStatus" class="text-[11px] text-slate-500 mt-1.5 text-center hidden"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="quizScreen" class="hidden fade-in space-y-5">
+      <!-- Top Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="text-sm font-bold text-slate-700">Câu <span id="qCurrentNum">1</span> / <span id="qTotalNum">20</span></span>
+          <span id="qTopicBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700"></span>
+          <span id="qLevelBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+        </div>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <div class="flex-1 sm:w-44 h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 5%"></div>
+          </div>
+          <span id="timerDisplay" class="text-xs font-mono font-semibold text-slate-500">00:00</span>
+        </div>
+      </div>
+
+      <!-- Question Navigator Pills -->
+      <div id="qNavGrid" class="flex flex-wrap gap-1.5"></div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2" id="qInstruction"></p>
+          <h2 id="qText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed"></h2>
+        </div>
+
+        <!-- Answer Area -->
+        <div id="answerArea" class="space-y-3"></div>
+
+        <!-- Instant Feedback Box -->
+        <div id="instantFeedback" class="hidden rounded-xl p-4 text-sm border"></div>
+
+        <!-- Navigation Buttons -->
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button id="btnPrev" onclick="prevQuestion()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition">← Câu trước</button>
+          <div class="flex gap-2">
+            <button id="btnCheckInstant" onclick="checkCurrentInstant()" class="hidden px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm rounded-xl transition">Kiểm tra câu này</button>
+            <button id="btnNext" onclick="nextQuestion()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm rounded-xl transition">Câu tiếp →</button>
+            <button id="btnSubmit" onclick="submitQuiz()" class="hidden px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-sm transition">Nộp bài & Chấm điểm</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS & AI EVALUATION -->
+    <section id="resultScreen" class="hidden fade-in space-y-6">
+      <!-- Score Overview -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Kết quả bài làm</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Bạn đạt <span id="scoreText" class="text-indigo-600">0/20</span> điểm (<span id="percentText">0%</span>)
+            </h2>
+            <p class="text-sm text-slate-500">Thời gian hoàn thành: <span id="timeTakenText" class="font-semibold text-slate-700"></span> • Trình độ ước lượng: <span id="cefrBadge" class="font-bold text-emerald-600"></span></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startQuiz()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">🔄 Làm đề 20 câu mới khác</button>
+            <button onclick="goHome()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">Cài đặt lại</button>
+          </div>
+        </div>
+
+        <!-- Breakdown Stats -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6 pt-6 border-t border-slate-100" id="statsBreakdown"></div>
+      </div>
+
+      <!-- AI Evaluation Box -->
+      <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🤖</span>
+            <div>
+              <h3 class="font-bold text-lg">AI Nhận xét & Đánh giá năng lực</h3>
+              <p class="text-xs text-indigo-200">Phân tích tự động dựa trên các lỗi sai thực tế của bạn</p>
+            </div>
+          </div>
+          <button id="btnDeepAI" onclick="runGeminiReview()" class="px-4 py-2 bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold rounded-xl transition shadow-sm">
+            ✨ Hỏi Gemini AI phân tích sâu 1-1
+          </button>
+        </div>
+
+        <div id="offlineAiAnalysis" class="bg-white/10 backdrop-blur rounded-xl p-4 sm:p-5 text-sm leading-relaxed space-y-3 text-slate-100"></div>
+        <div id="geminiAiAnalysis" class="hidden bg-indigo-900/60 border border-indigo-400/30 rounded-xl p-4 sm:p-5 text-sm leading-relaxed text-indigo-50 whitespace-pre-line"></div>
+      </div>
+
+      <!-- Detailed Answer Review -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-lg text-slate-900">Chi tiết bài làm & Giải thích</h3>
+          <div class="flex gap-2 text-xs">
+            <button onclick="filterReview('all')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold">Tất cả</button>
+            <button onclick="filterReview('wrong')" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold">Chỉ câu sai</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. NGÂN HÀNG 80 CÂU HỎI CHUẨN XÁC (40 Present Perfect + 40 Gerunds/To-Infinitives)
+    // =========================================================
+    const BASE_BANK = [
+      // --- PRESENT PERFECT: EASY (1-14) ---
+      { id: 1, topic: "pp", level: "easy", type: "mc", tag: "since-for",
+        q: "She _______ in Hanoi since 2018.",
+        opts: ["has lived", "lived", "lives", "is living"], ans: 0,
+        exp: "Có 'since 2018' (mốc thời gian kéo dài đến hiện tại) → dùng Hiện tại hoàn thành: has + V3/ed." },
+      { id: 2, topic: "pp", level: "easy", type: "mc", tag: "already-times",
+        q: "I _______ that movie three times already.",
+        opts: ["have seen", "saw", "see", "am seeing"], ans: 0,
+        exp: "Diễn tả trải nghiệm/số lần xảy ra tính đến hiện tại ('three times already') → dùng Hiện tại hoàn thành." },
+      { id: 3, topic: "pp", level: "easy", type: "mc", tag: "ever-never",
+        q: "_______ you ever _______ to Japan?",
+        opts: ["Have / been", "Did / be", "Have / gone", "Are / going"], ans: 0,
+        exp: "Hỏi về trải nghiệm từng đi đâu đó và đã quay về: 'Have you ever been to + địa điểm?'." },
+      { id: 4, topic: "pp", level: "easy", type: "mc", tag: "yet",
+        q: "They haven't finished their homework _______.",
+        opts: ["yet", "already", "just", "ever"], ans: 0,
+        exp: "'yet' đứng ở cuối câu phủ định và câu nghi vấn trong thì Hiện tại hoàn thành (mang nghĩa: vẫn chưa)." },
+      { id: 5, topic: "pp", level: "easy", type: "mc", tag: "since-for",
+        q: "My father has worked for this company _______ twenty years.",
+        opts: ["for", "since", "in", "during"], ans: 0,
+        exp: "'twenty years' là khoảng thời gian → dùng 'for' (+ khoảng thời gian). 'since' đi với mốc thời gian." },
+      { id: 6, topic: "pp", level: "easy", type: "mc", tag: "present-result",
+        q: "Look! Someone _______ the window.",
+        opts: ["has broken", "broke", "breaks", "is breaking"], ans: 0,
+        exp: "Hành động vừa xảy ra không rõ thời điểm nhưng để lại kết quả rõ rệt ở hiện tại ('Look!') → Hiện tại hoàn thành." },
+      { id: 7, topic: "pp", level: "easy", type: "mc", tag: "since-for",
+        q: "We _______ each other since we were children.",
+        opts: ["have known", "knew", "know", "are knowing"], ans: 0,
+        exp: "Mệnh đề sau 'since' chia Quá khứ đơn, mệnh đề chính chia Hiện tại hoàn thành ('have known')." },
+      { id: 8, topic: "pp", level: "easy", type: "mc", tag: "just",
+        q: "She has _______ arrived at the airport.",
+        opts: ["just", "yet", "since", "for"], ans: 0,
+        exp: "'just' (vừa mới) đứng giữa trợ động từ have/has và V3/ed trong câu khẳng định." },
+      { id: 9, topic: "pp", level: "easy", type: "mc", tag: "ever-never",
+        q: "He _______ never _______ sushi before.",
+        opts: ["has / eaten", "did / eat", "has / ate", "is / eating"], ans: 0,
+        exp: "Với 'never ... before' (chưa từng làm gì trước đây), dùng Hiện tại hoàn thành: has never + V3 (eaten)." },
+      { id: 10, topic: "pp", level: "easy", type: "mc", tag: "how-long",
+        q: "How long _______ you _______ English?",
+        opts: ["have / studied", "did / study", "do / study", "are / studying"], ans: 0,
+        exp: "Hỏi khoảng thời gian kéo dài từ quá khứ đến hiện tại ('How long') → dùng Hiện tại hoàn thành." },
+      { id: 11, topic: "pp", level: "easy", type: "fill", tag: "since-for",
+        q: "I (not / see) ___________ Nam since last Monday.",
+        ansText: ["haven't seen", "have not seen"],
+        exp: "Có 'since last Monday' → Hiện tại hoàn thành phủ định: haven't seen / have not seen." },
+      { id: 12, topic: "pp", level: "easy", type: "fill", tag: "already-times",
+        q: "My sister (already / buy) ___________ a new laptop.",
+        ansText: ["has already bought"],
+        exp: "'already' đặt giữa has và V3 (bought). Chủ ngữ 'My sister' là số ít nên dùng 'has'." },
+      { id: 13, topic: "pp", level: "easy", type: "fill", tag: "since-for",
+        q: "We (live) ___________ in this neighborhood for five years.",
+        ansText: ["have lived"],
+        exp: "'for five years' → Hiện tại hoàn thành: have lived." },
+      { id: 14, topic: "pp", level: "easy", type: "fill", tag: "yet",
+        q: "(you / finish) ___________ reading the book yet?",
+        ansText: ["have you finished"],
+        exp: "Câu hỏi với 'yet' → Đảo Have lên đầu câu: Have you finished." },
+
+      // --- PRESENT PERFECT: MEDIUM (15-28) ---
+      { id: 15, topic: "pp", level: "medium", type: "mc", tag: "pp-vs-ps",
+        q: "I _______ my keys yesterday, and I still _______ them.",
+        opts: ["lost / haven't found", "have lost / didn't find", "lost / didn't find", "have lost / haven't found"], ans: 0,
+        exp: "'yesterday' là mốc thời gian quá khứ xác định → Quá khứ đơn (lost); 'still' đến hiện tại vẫn chưa tìm thấy → Hiện tại hoàn thành (haven't found)." },
+      { id: 16, topic: "pp", level: "medium", type: "mc", tag: "superlative-pp",
+        q: "This is the most interesting book I _______ ever _______.",
+        opts: ["have / read", "had / read", "did / read", "was / reading"], ans: 0,
+        exp: "Cấu trúc so sánh nhất + trải nghiệm: 'This is the + so sánh nhất + S + have/has ever + V3'." },
+      { id: 17, topic: "pp", level: "medium", type: "mc", tag: "been-vs-gone",
+        q: "Mr. Tuan isn't here right now. He _______ to the bank.",
+        opts: ["has gone", "has been", "went", "was going"], ans: 0,
+        exp: "Ông Tuấn hiện không có ở đây → đã đi và chưa quay về → dùng 'has gone to' (khác với 'has been to' là đã đi và về rồi)." },
+      { id: 18, topic: "pp", level: "medium", type: "mc", tag: "up-to-now",
+        q: "Up to now, the team _______ five matches this season.",
+        opts: ["has won", "won", "wins", "had won"], ans: 0,
+        exp: "'Up to now' (cho đến nay) + khoảng thời gian chưa kết thúc ('this season') → Hiện tại hoàn thành." },
+      { id: 19, topic: "pp", level: "medium", type: "mc", tag: "up-to-now",
+        q: "She _______ three cups of coffee so far this morning.",
+        opts: ["has drunk", "drank", "drinks", "was drinking"], ans: 0,
+        exp: "'so far' (cho đến lúc này) đi với thì Hiện tại hoàn thành. V3 của drink là drunk." },
+      { id: 20, topic: "pp", level: "medium", type: "mc", tag: "first-time",
+        q: "It is the first time he _______ a car by himself.",
+        opts: ["has driven", "drove", "drives", "is driving"], ans: 0,
+        exp: "Cấu trúc: 'It is the first/second... time + S + have/has + V3/ed'." },
+      { id: 21, topic: "pp", level: "medium", type: "mc", tag: "passive-pp",
+        q: "A lot of trees _______ in our city recently.",
+        opts: ["have been planted", "have planted", "were planted", "planted"], ans: 0,
+        exp: "Có 'recently' (gần đây) → Hiện tại hoàn thành; chủ ngữ 'trees' bị trồng → Bị động: have been + V3." },
+      { id: 22, topic: "pp", level: "medium", type: "mc", tag: "pp-vs-ps",
+        q: "When _______ your brother _______ from university?",
+        opts: ["did / graduate", "has / graduated", "have / graduated", "does / graduate"], ans: 0,
+        exp: "Từ để hỏi 'When' hỏi về một thời điểm cụ thể trong quá khứ → KHÔNG dùng Hiện tại hoàn thành mà dùng Quá khứ đơn." },
+      { id: 23, topic: "pp", level: "medium", type: "mc", tag: "up-to-now",
+        q: "Over the past decade, technology _______ the way we communicate.",
+        opts: ["has transformed", "transformed", "transforms", "is transforming"], ans: 0,
+        exp: "'Over the past decade' (trong thập kỷ qua tính đến nay) → dấu hiệu kinh điển của Hiện tại hoàn thành." },
+      { id: 24, topic: "pp", level: "medium", type: "mc", tag: "been-vs-gone",
+        q: "I _______ to London twice, and I really love the museums there.",
+        opts: ["have been", "have gone", "went", "was being"], ans: 0,
+        exp: "Kể về trải nghiệm từng đến London 2 lần (và đã trở về) → dùng 'have been to'." },
+      { id: 25, topic: "pp", level: "medium", type: "fill", tag: "up-to-now",
+        q: "So far, we (collect) ___________ over 500 books for the charity.",
+        ansText: ["have collected"],
+        exp: "'So far' → Hiện tại hoàn thành: have collected." },
+      { id: 26, topic: "pp", level: "medium", type: "fill", tag: "passive-pp",
+        q: "The report (not / send) ___________ to the manager yet.",
+        ansText: ["hasn't been sent", "has not been sent"],
+        exp: "Báo cáo 'chưa được gửi' (bị động + phủ định + yet) → hasn't been sent / has not been sent." },
+      { id: 27, topic: "pp", level: "medium", type: "fill", tag: "since-for",
+        q: "She moved to Da Nang in 2020 and (work) ___________ there ever since.",
+        ansText: ["has worked"],
+        exp: "'ever since' (kể từ đó đến nay) → Hiện tại hoàn thành: has worked." },
+      { id: 28, topic: "pp", level: "medium", type: "fill", tag: "up-to-now",
+        q: "How many emails (you / write) ___________ today?",
+        ansText: ["have you written"],
+        exp: "'today' là khoảng thời gian chưa kết thúc, hỏi số lượng tính đến hiện tại → have you written." },
+
+      // --- PRESENT PERFECT: HARD (29-40) ---
+      { id: 29, topic: "pp", level: "hard", type: "mc", tag: "since-structure",
+        q: "It _______ five years since we last _______ at the high school reunion.",
+        opts: ["has been / met", "was / have met", "has been / have met", "is / will meet"], ans: 0,
+        exp: "Cấu trúc: 'It is / has been + [khoảng thời gian] + since + S + V2/ed (quá khứ đơn)'." },
+      { id: 30, topic: "pp", level: "hard", type: "mc", tag: "inversion-pp",
+        q: "Never _______ such a breathtaking sunset before.",
+        opts: ["have I seen", "I have seen", "did I see", "I saw"], ans: 0,
+        exp: "Đảo ngữ với trạng từ phủ định 'Never' đứng đầu câu: Never + have/has + S + V3." },
+      { id: 31, topic: "pp", level: "hard", type: "mc", tag: "pp-continuous",
+        q: "You look exhausted! What _______ you _______ all afternoon?",
+        opts: ["have / been doing", "did / do", "are / doing", "had / done"], ans: 0,
+        exp: "Nhấn mạnh quá trình hành động liên tục suốt cả buổi chiều và để lại dấu hiệu mệt mỏi ở hiện tại → Hiện tại hoàn thành tiếp diễn." },
+      { id: 32, topic: "pp", level: "hard", type: "mc", tag: "pp-vs-ppc",
+        q: "She _______ ten pages of her research paper so far.",
+        opts: ["has written", "has been writing", "wrote", "writes"], ans: 0,
+        exp: "Khi nhấn mạnh SỐ LƯỢNG kết quả đạt được ('ten pages'), ta dùng Hiện tại hoàn thành đơn (has written), không dùng tiếp diễn." },
+      { id: 33, topic: "pp", level: "hard", type: "mc", tag: "sv-agreement-pp",
+        q: "Neither of the candidates _______ submitted the required documents yet.",
+        opts: ["has", "have", "did", "are"], ans: 0,
+        exp: "'Neither of + danh từ số nhiều' đi với động từ chia SỐ ÍT → has submitted." },
+      { id: 34, topic: "pp", level: "hard", type: "mc", tag: "sv-agreement-pp",
+        q: "The number of electric cars on the road _______ significantly over the last five years.",
+        opts: ["has increased", "have increased", "increased", "are increasing"], ans: 0,
+        exp: "'The number of + N số nhiều' luôn đi với động từ SỐ ÍT (has); 'over the last five years' → Hiện tại hoàn thành." },
+      { id: 35, topic: "pp", level: "hard", type: "mc", tag: "sv-agreement-pp",
+        q: "A large number of students _______ already _______ for the workshop.",
+        opts: ["have / registered", "has / registered", "did / register", "are / registering"], ans: 0,
+        exp: "Khác với 'The number of', cụm 'A (large) number of + N số nhiều' mang nghĩa 'nhiều' nên chia động từ SỐ NHIỀU → have registered." },
+      { id: 36, topic: "pp", level: "hard", type: "mc", tag: "time-clause-pp",
+        q: "Once you _______ your assignment, you may leave the room.",
+        opts: ["have finished", "will finish", "finished", "are finishing"], ans: 0,
+        exp: "Trong mệnh đề thời gian ('Once', 'After', 'As soon as'), dùng Hiện tại hoàn thành để nhấn mạnh hành động phải hoàn tất trước hành động ở mệnh đề chính." },
+      { id: 37, topic: "pp", level: "hard", type: "fill", tag: "inversion-pp",
+        q: "Not only (she / win) ___________ the gold medal, but she has also broken the national record.",
+        ansText: ["has she won"],
+        exp: "Đảo ngữ 'Not only + trợ động từ + S + V': has she won." },
+      { id: 38, topic: "pp", level: "hard", type: "fill", tag: "passive-pp",
+        q: "Since the new policy was introduced, fewer complaints (receive) ___________ by the office.",
+        ansText: ["have been received"],
+        exp: "'fewer complaints' (số nhiều, bị động) + 'Since...' → Hiện tại hoàn thành bị động: have been received." },
+      { id: 39, topic: "pp", level: "hard", type: "fill", tag: "first-time",
+        q: "This is the third time you (make) ___________ the exact same mistake.",
+        ansText: ["have made"],
+        exp: "Cấu trúc 'This is the + số thứ tự + time + S + have/has + V3': have made." },
+      { id: 40, topic: "pp", level: "hard", type: "fill", tag: "up-to-now",
+        q: "Until now, scientists (not / discover) ___________ a completely effective cure for this condition.",
+        ansText: ["haven't discovered", "have not discovered"],
+        exp: "'Until now' (cho đến tận bây giờ) + 'scientists' (số nhiều) → haven't discovered / have not discovered." },
+
+      // --- GERUNDS & TO-INFINITIVES: EASY (41-54) ---
+      { id: 41, topic: "gerund", level: "easy", type: "mc", tag: "verb-ing",
+        q: "I really enjoy _______ to classical music while studying.",
+        opts: ["listening", "to listen", "listen", "listened"], ans: 0,
+        exp: "Động từ 'enjoy' (thích) luôn theo sau bởi danh động từ (V-ing)." },
+      { id: 42, topic: "gerund", level: "easy", type: "mc", tag: "verb-to-v",
+        q: "She decided _______ a new language this summer.",
+        opts: ["to learn", "learning", "learn", "learned"], ans: 0,
+        exp: "Động từ 'decide' (quyết định) theo sau bởi to-infinitive: decide + to V." },
+      { id: 43, topic: "gerund", level: "easy", type: "mc", tag: "verb-ing",
+        q: "Would you mind _______ the window? It's quite hot in here.",
+        opts: ["opening", "to open", "open", "opened"], ans: 0,
+        exp: "Cấu trúc 'Would you mind + V-ing?' dùng để nhờ vả lịch sự." },
+      { id: 44, topic: "gerund", level: "easy", type: "mc", tag: "verb-to-v",
+        q: "They promised _______ us as soon as they arrived.",
+        opts: ["to call", "calling", "call", "called"], ans: 0,
+        exp: "'promise + to V' (hứa sẽ làm gì)." },
+      { id: 45, topic: "gerund", level: "easy", type: "mc", tag: "verb-ing",
+        q: "He avoids _______ junk food to stay healthy.",
+        opts: ["eating", "to eat", "eat", "ate"], ans: 0,
+        exp: "'avoid + V-ing' (tránh làm gì)." },
+      { id: 46, topic: "gerund", level: "easy", type: "mc", tag: "verb-to-v",
+        q: "We are planning _______ Da Lat next month.",
+        opts: ["to visit", "visiting", "visit", "visited"], ans: 0,
+        exp: "'plan + to V' (lên kế hoạch làm gì)." },
+      { id: 47, topic: "gerund", level: "easy", type: "mc", tag: "verb-ing",
+        q: "My mother suggested _______ out for dinner tonight.",
+        opts: ["going", "to go", "go", "went"], ans: 0,
+        exp: "'suggest + V-ing' (đề nghị cùng làm gì)." },
+      { id: 48, topic: "gerund", level: "easy", type: "mc", tag: "verb-to-v",
+        q: "She hopes _______ a scholarship to study abroad.",
+        opts: ["to win", "winning", "win", "won"], ans: 0,
+        exp: "'hope + to V' (hy vọng làm gì)." },
+      { id: 49, topic: "gerund", level: "easy", type: "mc", tag: "subject-gerund",
+        q: "_______ regular exercise is good for your heart.",
+        opts: ["Doing", "Do", "Did", "To doing"], ans: 0,
+        exp: "Đứng đầu câu làm chủ ngữ, động từ chia ở dạng danh động từ (V-ing): Doing regular exercise." },
+      { id: 50, topic: "gerund", level: "easy", type: "mc", tag: "change-meaning",
+        q: "Don't forget _______ off the lights before you leave.",
+        opts: ["to turn", "turning", "turn", "turned"], ans: 0,
+        exp: "'forget + to V': quên phải làm một việc sắp tới/trong tương lai." },
+      { id: 51, topic: "gerund", level: "easy", type: "fill", tag: "verb-to-v",
+        q: "He refuses (accept) ___________ any help from strangers.",
+        ansText: ["to accept"],
+        exp: "'refuse + to V' (từ chối làm gì)." },
+      { id: 52, topic: "gerund", level: "easy", type: "fill", tag: "verb-ing",
+        q: "Have you finished (write) ___________ the essay yet?",
+        ansText: ["writing"],
+        exp: "'finish + V-ing' (hoàn thành việc gì)." },
+      { id: 53, topic: "gerund", level: "easy", type: "fill", tag: "verb-to-v",
+        q: "I'd like (order) ___________ a cup of iced coffee, please.",
+        ansText: ["to order"],
+        exp: "'would like + to V' (muốn làm gì một cách lịch sự)." },
+      { id: 54, topic: "gerund", level: "easy", type: "fill", tag: "verb-ing",
+        q: "Keep (practice) ___________ every day, and your English will improve.",
+        ansText: ["practicing", "practising"],
+        exp: "'keep + V-ing' (tiếp tục làm gì)." },
+
+      // --- GERUNDS & TO-INFINITIVES: MEDIUM (55-68) ---
+      { id: 55, topic: "gerund", level: "medium", type: "mc", tag: "change-meaning",
+        q: "I remember _______ my keys on the kitchen table, so why aren't they there now?",
+        opts: ["putting", "to put", "put", "have put"], ans: 0,
+        exp: "'remember + V-ing': nhớ lại một việc ĐÃ làm trong quá khứ (khác với remember + to V: nhớ phải làm gì)." },
+      { id: 56, topic: "gerund", level: "medium", type: "mc", tag: "change-meaning",
+        q: "On the way home, he stopped _______ some groceries for dinner.",
+        opts: ["to buy", "buying", "buy", "bought"], ans: 0,
+        exp: "'stop + to V': dừng lại (việc đang đi) ĐỂ làm một việc khác (mua đồ). Còn 'stop + V-ing' là ngừng hẳn việc đang làm." },
+      { id: 57, topic: "gerund", level: "medium", type: "mc", tag: "prep-to-gerund",
+        q: "I'm looking forward to _______ from you soon.",
+        opts: ["hearing", "hear", "to hear", "heard"], ans: 0,
+        exp: "'look forward to' có 'to' là GIỚI TỪ, vì vậy sau nó phải là danh động từ (V-ing) → hearing." },
+      { id: 58, topic: "gerund", level: "medium", type: "mc", tag: "fixed-gerund",
+        q: "It's no use _______ over spilt milk; let's find a solution.",
+        opts: ["crying", "to cry", "cry", "cried"], ans: 0,
+        exp: "Cấu trúc cố định: 'It's no use / It's no good + V-ing' (vô ích khi làm gì)." },
+      { id: 59, topic: "gerund", level: "medium", type: "mc", tag: "used-to",
+        q: "She used to _______ late, but now she is used to _______ up at 6 a.m.",
+        opts: ["sleep / getting", "sleeping / get", "sleep / get", "sleeping / getting"], ans: 0,
+        exp: "'used to + V0' (đã từng làm gì trong quá khứ); 'be used to + V-ing' (quen với việc gì ở hiện tại)." },
+      { id: 60, topic: "gerund", level: "medium", type: "mc", tag: "bare-inf",
+        q: "My father made me _______ my room before going out with friends.",
+        opts: ["clean", "to clean", "cleaning", "cleaned"], ans: 0,
+        exp: "Động từ sai khiến chủ động: 'make + O + V0 (nguyên mẫu không to)'." },
+      { id: 61, topic: "gerund", level: "medium", type: "mc", tag: "allow-advise",
+        q: "The teacher didn't allow _______ dictionaries during the final exam.",
+        opts: ["using", "to use", "use", "used"], ans: 0,
+        exp: "'allow + V-ing' (khi không có tân ngữ). Nếu có tân ngữ mới dùng 'allow + sb + to V'." },
+      { id: 62, topic: "gerund", level: "medium", type: "mc", tag: "change-meaning",
+        q: "We regret _______ you that your application was not successful.",
+        opts: ["to inform", "informing", "inform", "informed"], ans: 0,
+        exp: "'regret + to inform/tell/say': lấy làm tiếc khi phải thông báo một tin xấu (khác với regret + V-ing: hối hận việc đã làm)." },
+      { id: 63, topic: "gerund", level: "medium", type: "mc", tag: "change-meaning",
+        q: "He tried _______ the heavy box, but it wouldn't budge even an inch.",
+        opts: ["to lift", "lifting", "lift", "lifted"], ans: 0,
+        exp: "'try + to V': cố gắng hết sức để làm gì. ('try + V-ing' là thử làm xem kết quả ra sao)." },
+      { id: 64, topic: "gerund", level: "medium", type: "mc", tag: "fixed-gerund",
+        q: "She spent the whole weekend _______ for the upcoming presentation.",
+        opts: ["preparing", "to prepare", "prepare", "prepared"], ans: 0,
+        exp: "Cấu trúc: 'spend + thời gian/tiền bạc + V-ing'." },
+      { id: 65, topic: "gerund", level: "medium", type: "fill", tag: "verb-to-v",
+        q: "Did you manage (solve) ___________ that difficult math problem?",
+        ansText: ["to solve"],
+        exp: "'manage + to V': xoay xở/làm được việc gì đó khó khăn." },
+      { id: 66, topic: "gerund", level: "medium", type: "fill", tag: "fixed-gerund",
+        q: "I can't help (laugh) ___________ whenever I watch that comedy show.",
+        ansText: ["laughing"],
+        exp: "'can't help + V-ing': không thể nhịn được / không thể ngừng làm gì." },
+      { id: 67, topic: "gerund", level: "medium", type: "fill", tag: "allow-advise",
+        q: "The doctor advised him (give) ___________ up smoking immediately.",
+        ansText: ["to give"],
+        exp: "Có tân ngữ 'him' → 'advise + sb + to V'." },
+      { id: 68, topic: "gerund", level: "medium", type: "fill", tag: "change-meaning",
+        q: "Passing this exam means (study) ___________ much harder from now on.",
+        ansText: ["studying"],
+        exp: "'mean + V-ing': có nghĩa là, đòi hỏi phải làm gì. ('mean + to V' = có ý định làm gì)." },
+
+      // --- GERUNDS & TO-INFINITIVES: HARD (69-80) ---
+      { id: 69, topic: "gerund", level: "hard", type: "mc", tag: "perfect-gerund",
+        q: "He denied _______ confidential documents from the manager's office.",
+        opts: ["having taken", "to take", "to have taken", "take"], ans: 0,
+        exp: "'deny + V-ing / having V3' (phủ nhận đã làm việc gì trước đó). Dùng perfect gerund 'having taken' nhấn mạnh hành động đã xảy ra." },
+      { id: 70, topic: "gerund", level: "hard", type: "mc", tag: "passive-gerund",
+        q: "Most celebrities dislike _______ by paparazzi wherever they go.",
+        opts: ["being followed", "following", "to follow", "to be following"], ans: 0,
+        exp: "'dislike + V-ing' kết hợp thể bị động ('bị bám theo bởi paparazzi') → passive gerund: being followed." },
+      { id: 71, topic: "gerund", level: "hard", type: "mc", tag: "need-passive",
+        q: "The old house needs _______ before we can move in.",
+        opts: ["repainting", "to repaint", "repaint", "repainted"], ans: 0,
+        exp: "Với chủ ngữ là vật: 'need + V-ing' mang nghĩa BỊ ĐỘNG (= need to be repainted)." },
+      { id: 72, topic: "gerund", level: "hard", type: "mc", tag: "negative-inf",
+        q: "She pretended _______ the text message so she wouldn't have to reply right away.",
+        opts: ["not to have seen", "not seeing", "didn't see", "having not seen"], ans: 0,
+        exp: "'pretend + (not) to V / not to have V3' (giả vờ chưa xem tin nhắn)." },
+      { id: 73, topic: "gerund", level: "hard", type: "mc", tag: "fixed-gerund",
+        q: "There is no point in _______ with him; he never listens to anyone's advice.",
+        opts: ["arguing", "to argue", "argue", "argued"], ans: 0,
+        exp: "'There is no point (in) + V-ing': chẳng có ích gì khi làm..." },
+      { id: 74, topic: "gerund", level: "hard", type: "mc", tag: "bare-inf",
+        q: "I would rather _______ at home tonight than _______ to that noisy party.",
+        opts: ["stay / go", "to stay / to go", "staying / going", "stay / going"], ans: 0,
+        exp: "Cấu trúc 'would rather + V0 + than + V0' (cả 2 động từ đều nguyên mẫu không to)." },
+      { id: 75, topic: "gerund", level: "hard", type: "mc", tag: "perfect-inf",
+        q: "The company is reported _______ over two million dollars in the project last year.",
+        opts: ["to have lost", "losing", "to lose", "having lost"], ans: 0,
+        exp: "Cấu trúc bị động tường thuật với hành động xảy ra trong quá khứ ('last year') → 'is reported + to have + V3'." },
+      { id: 76, topic: "gerund", level: "hard", type: "mc", tag: "change-meaning",
+        q: "After finishing high school, she went on _______ medicine at a top university.",
+        opts: ["to study", "studying", "study", "studied"], ans: 0,
+        exp: "'go on + to V': chuyển sang làm một việc/giai đoạn mới (từ học cấp 3 sang học ngành y). ('go on + V-ing' là tiếp tục việc đang làm)." },
+      { id: 77, topic: "gerund", level: "hard", type: "fill", tag: "fixed-gerund",
+        q: "We had no difficulty (find) ___________ the museum thanks to the map.",
+        ansText: ["finding"],
+        exp: "Cấu trúc: 'have difficulty / trouble (in) + V-ing'." },
+      { id: 78, topic: "gerund", level: "hard", type: "fill", tag: "passive-inf",
+        q: "All passengers are required (fasten) ___________ their seatbelts during takeoff.",
+        ansText: ["to fasten"],
+        exp: "Ở thể bị động của các động từ yêu cầu ('be required / asked / allowed / made + to V'), luôn phải dùng 'to V'." },
+      { id: 79, topic: "gerund", level: "hard", type: "fill", tag: "passive-gerund",
+        q: "I object to (treat) ___________ like a child when I am already twenty-two.",
+        ansText: ["being treated"],
+        exp: "'object to' có 'to' là giới từ + nghĩa bị động ('bị đối xử') → object to being treated." },
+      { id: 80, topic: "gerund", level: "hard", type: "fill", tag: "adj-to-v",
+        q: "It was careless of you (leave) ___________ the front door unlocked all night.",
+        ansText: ["to leave"],
+        exp: "Cấu trúc đánh giá tính cách: 'It is/was + adj + of + sb + to V'." }
+    ];
+
+    // =========================================================
+    // 2. STATE & STORAGE
+    // =========================================================
+    let customBank = JSON.parse(localStorage.getItem("eng_custom_bank") || "[]");
+    let usedIds = JSON.parse(localStorage.getItem("eng_used_ids") || "[]");
+    let currentQuiz = [];
+    let userAnswers = []; // index for mc, string for fill
+    let currentIndex = 0;
+    let isInstantMode = false;
+    let instantChecked = [];
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    const getFullBank = () => [...BASE_BANK, ...customBank];
+
+    function updateHeaderBadges() {
+      const total = getFullBank().length;
+      document.getElementById("bankCountBadge").textContent = `Kho: ${total} câu`;
+      document.getElementById("doneCountBadge").textContent = `Đã làm: ${usedIds.length} câu`;
+    }
+
+    function initApp() {
+      const savedKey = localStorage.getItem("gemini_api_key") || "";
+      if (savedKey) {
+        document.getElementById("apiKeyInput").value = savedKey;
+        document.getElementById("aiStatusDot").textContent = "Gemini AI Sẵn sàng";
+        document.getElementById("aiStatusDot").className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+      }
+      updateHeaderBadges();
+    }
+
+    function saveApiKey() {
+      const k = document.getElementById("apiKeyInput").value.trim();
+      if (!k) return alert("Vui lòng dán API Key trước khi lưu.");
+      localStorage.setItem("gemini_api_key", k);
+      document.getElementById("aiStatusDot").textContent = "Gemini AI Sẵn sàng";
+      document.getElementById("aiStatusDot").className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+      alert("Đã lưu Gemini API Key vào trình duyệt của bạn!");
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem("gemini_api_key");
+      document.getElementById("apiKeyInput").value = "";
+      document.getElementById("aiStatusDot").textContent = "Offline AI";
+      document.getElementById("aiStatusDot").className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600";
+    }
+
+    function resetHistory() {
+      usedIds = [];
+      localStorage.setItem("eng_used_ids", "[]");
+      updateHeaderBadges();
+      alert("Đã làm mới lịch sử câu hỏi!");
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      document.getElementById("homeScreen").classList.remove("hidden");
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      updateHeaderBadges();
+    }
+
+    // =========================================================
+    // 3. TẠO ĐỀ NGẪU NHIÊN KHÔNG TRÙNG LẶP
+    // =========================================================
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function cloneAndShuffleOptions(q) {
+      if (q.type !== "mc") return { ...q };
+      const correctStr = q.opts[q.ans];
+      const shuffledOpts = shuffle(q.opts);
+      return {
+        ...q,
+        opts: shuffledOpts,
+        ans: shuffledOpts.indexOf(correctStr)
+      };
+    }
+
+    function startQuiz() {
+      const topic = document.getElementById("topicSelect").value;
+      const level = document.getElementById("levelSelect").value;
+      const type = document.getElementById("typeSelect").value;
+      const count = parseInt(document.getElementById("countSelect").value, 10);
+      isInstantMode = document.getElementById("instantMode").checked;
+
+      let pool = getFullBank().filter(q => {
+        if (topic !== "all" && q.topic !== topic) return false;
+        if (type !== "all" && q.type !== type) return false;
+        if (level === "easy" && q.level !== "easy") return false;
+        if (level === "medium" && q.level !== "medium") return false;
+        if (level === "hard" && q.level === "easy") return false;
+        return true;
+      });
+
+      if (pool.length === 0) {
+        return alert("Không tìm thấy câu hỏi phù hợp với bộ lọc này.");
+      }
+
+      // Ưu tiên chọn các câu chưa làm
+      let unseen = pool.filter(q => !usedIds.includes(q.id));
+      let selected = [];
+
+      if (level === "mixed" && unseen.length >= count) {
+        // Cân đối độ khó nếu lấy từ ngân hàng chưa làm đủ
+        const easyPool = shuffle(unseen.filter(q => q.level === "easy"));
+        const medPool = shuffle(unseen.filter(q => q.level === "medium"));
+        const hardPool = shuffle(unseen.filter(q => q.level === "hard"));
+
+        const targetEasy = Math.round(count * 0.3);
+        const targetMed = Math.round(count * 0.4);
+        const targetHard = count - targetEasy - targetMed;
+
+        selected.push(...easyPool.slice(0, targetEasy));
+        selected.push(...medPool.slice(0, targetMed));
+        selected.push(...hardPool.slice(0, targetHard));
+
+        // Bù thêm nếu một mức độ nào đó bị thiếu
+        if (selected.length < count) {
+          const pickedIds = new Set(selected.map(x => x.id));
+          const remain = shuffle(unseen.filter(x => !pickedIds.has(x.id)));
+          selected.push(...remain.slice(0, count - selected.length));
+        }
+      } else {
+        selected = shuffle(unseen).slice(0, count);
+      }
+
+      // Nếu câu chưa làm không đủ số lượng yêu cầu, lấy thêm từ câu đã làm (ưu tiên khác lượt gần nhất)
+      if (selected.length < Math.min(count, pool.length)) {
+        const pickedIds = new Set(selected.map(x => x.id));
+        const seenPool = shuffle(pool.filter(x => !pickedIds.has(x.id)));
+        selected.push(...seenPool.slice(0, Math.min(count, pool.length) - selected.length));
+      }
+
+      currentQuiz = shuffle(selected).map(cloneAndShuffleOptions);
+      userAnswers = new Array(currentQuiz.length).fill(null);
+      instantChecked = new Array(currentQuiz.length).fill(false);
+      currentIndex = 0;
+
+      // Lưu ID vào lịch sử đã làm
+      const newIds = new Set([...usedIds, ...currentQuiz.map(q => q.id)]);
+      usedIds = [...newIds];
+      if (usedIds.length >= getFullBank().length) {
+        // Nếu đã làm hết 100% kho câu hỏi thì reset nhẹ để vòng sau tiếp tục đa dạng
+        usedIds = currentQuiz.map(q => q.id);
+      }
+      localStorage.setItem("eng_used_ids", JSON.stringify(usedIds));
+
+      // Bật màn hình thi
+      document.getElementById("homeScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("quizScreen").classList.remove("hidden");
+
+      startTimer();
+      renderQuestion();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerSeconds = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+        const s = String(timerSeconds % 60).padStart(2, "0");
+        document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    // =========================================================
+    // 4. HIỂN THỊ CÂU HỎI & TƯƠNG TÁC
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("qNavGrid");
+      grid.innerHTML = "";
+      currentQuiz.forEach((q, idx) => {
+        const answered = userAnswers[idx] !== null && String(userAnswers[idx]).trim() !== "";
+        let cls = "w-8 h-8 text-xs font-bold rounded-lg border transition cursor-pointer ";
+        if (idx === currentIndex) {
+          cls += "bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-200";
+        } else if (instantChecked[idx]) {
+          cls += isCorrectAnswer(idx) ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-rose-100 text-rose-700 border-rose-300";
+        } else if (answered) {
+          cls += "bg-indigo-50 text-indigo-700 border-indigo-200";
+        } else {
+          cls += "bg-white text-slate-500 border-slate-200 hover:bg-slate-50";
+        }
+        const btn = document.createElement("button");
+        btn.className = cls;
+        btn.textContent = idx + 1;
+        btn.onclick = () => { currentIndex = idx; renderQuestion(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = currentQuiz[currentIndex];
+      const total = currentQuiz.length;
+
+      document.getElementById("qCurrentNum").textContent = currentIndex + 1;
+      document.getElementById("qTotalNum").textContent = total;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById("qTopicBadge").textContent = q.topic === "pp" ? "Present Perfect" : "Gerunds & To-Infinitives";
+      const lvBadge = document.getElementById("qLevelBadge");
+      if (q.level === "easy") {
+        lvBadge.textContent = "Dễ";
+        lvBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700";
+      } else if (q.level === "medium") {
+        lvBadge.textContent = "Trung bình";
+        lvBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700";
+      } else {
+        lvBadge.textContent = "Khó";
+        lvBadge.className = "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700";
+      }
+
+      document.getElementById("qInstruction").textContent = q.type === "mc"
+        ? "Chọn đáp án đúng nhất để hoàn thành câu:"
+        : "Chia động từ hoặc điền dạng đúng vào chỗ trống:";
+      document.getElementById("qText").textContent = q.q;
+
+      const area = document.getElementById("answerArea");
+      area.innerHTML = "";
+
+      if (q.type === "mc") {
+        const letters = ["A", "B", "C", "D"];
+        q.opts.forEach((opt, i) => {
+          const isSelected = userAnswers[currentIndex] === i;
+          let btnCls = "w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 cursor-pointer ";
+          if (instantChecked[currentIndex]) {
+            if (i === q.ans) btnCls += "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+            else if (isSelected) btnCls += "border-rose-400 bg-rose-50 text-rose-900";
+            else btnCls += "border-slate-200 bg-white text-slate-500";
+          } else {
+            btnCls += isSelected
+              ? "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold"
+              : "border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700";
+          }
+
+          const btn = document.createElement("button");
+          btn.className = btnCls;
+          btn.disabled = instantChecked[currentIndex];
+          btn.innerHTML = `<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${letters[i]}</span><span>${escapeHtml(opt)}</span>`;
+          btn.onclick = () => {
+            userAnswers[currentIndex] = i;
+            if (isInstantMode) instantChecked[currentIndex] = true;
+            renderQuestion();
+          };
+          area.appendChild(btn);
+        });
+      } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = "Nhập đáp án tiếng Anh của bạn tại đây...";
+        input.value = userAnswers[currentIndex] || "";
+        input.disabled = instantChecked[currentIndex];
+        input.className = "w-full p-4 rounded-xl border-2 border-slate-300 focus:border-indigo-600 outline-none text-base font-medium";
+        input.oninput = (e) => {
+          userAnswers[currentIndex] = e.target.value;
+          renderNavGrid();
+        };
+        input.onkeydown = (e) => {
+          if (e.key === "Enter") {
+            if (isInstantMode && !instantChecked[currentIndex]) checkCurrentInstant();
+            else if (currentIndex < total - 1) nextQuestion();
+          }
+        };
+        area.appendChild(input);
+      }
+
+      // Instant Feedback
+      const fb = document.getElementById("instantFeedback");
+      if (instantChecked[currentIndex]) {
+        const ok = isCorrectAnswer(currentIndex);
+        fb.classList.remove("hidden");
+        fb.className = `rounded-xl p-4 text-sm border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}`;
+        const rightAns = q.type === "mc" ? q.opts[q.ans] : q.ansText.join(" / ");
+        fb.innerHTML = `<p class="font-bold mb-1">${ok ? "✅ Chính xác!" : `❌ Chưa đúng! Đáp án đúng: ${escapeHtml(rightAns)}`}</p><p>${escapeHtml(q.exp)}</p>`;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      // Controls
+      document.getElementById("btnPrev").disabled = currentIndex === 0;
+      document.getElementById("btnPrev").classList.toggle("opacity-40", currentIndex === 0);
+
+      const showCheckBtn = isInstantMode && q.type === "fill" && !instantChecked[currentIndex];
+      document.getElementById("btnCheckInstant").classList.toggle("hidden", !showCheckBtn);
+      document.getElementById("btnNext").classList.toggle("hidden", currentIndex === total - 1);
+      document.getElementById("btnSubmit").classList.toggle("hidden", currentIndex !== total - 1);
+
+      renderNavGrid();
+    }
+
+    function checkCurrentInstant() {
+      instantChecked[currentIndex] = true;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    }
+    function nextQuestion() {
+      if (currentIndex < currentQuiz.length - 1) { currentIndex++; renderQuestion(); }
+    }
+
+    function normalizeText(str) {
+      return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function isCorrectAnswer(idx) {
+      const q = currentQuiz[idx];
+      const u = userAnswers[idx];
+      if (q.type === "mc") return u === q.ans;
+      if (!u) return false;
+      const normU = normalizeText(u);
+      return q.ansText.some(ans => normalizeText(ans) === normU);
+    }
+
+    // =========================================================
+    // 5. CHẤM ĐIỂM & AI ĐÁNH GIÁ
+    // =========================================================
+    function submitQuiz() {
+      const unanswered = userAnswers.filter(a => a === null || String(a).trim() === "").length;
+      if (unanswered > 0) {
+        if (!confirm(`Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`)) return;
+      }
+
+      clearInterval(timerInterval);
+      document.getElementById("quizScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+      document.getElementById("geminiAiAnalysis").classList.add("hidden");
+
+      const total = currentQuiz.length;
+      let correct = 0;
+      const stats = {
+        pp: { total: 0, ok: 0 },
+        gerund: { total: 0, ok: 0 },
+        easy: { total: 0, ok: 0 },
+        medium: { total: 0, ok: 0 },
+        hard: { total: 0, ok: 0 }
+      };
+      const wrongQuestions = [];
+
+      currentQuiz.forEach((q, i) => {
+        const ok = isCorrectAnswer(i);
+        if (ok) correct++;
+        else wrongQuestions.push({ index: i + 1, q, userAns: userAnswers[i] });
+
+        stats[q.topic].total++;
+        if (ok) stats[q.topic].ok++;
+        stats[q.level].total++;
+        if (ok) stats[q.level].ok++;
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      document.getElementById("scoreText").textContent = `${correct}/${total}`;
+      document.getElementById("percentText").textContent = `${pct}%`;
+
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timeTakenText").textContent = `${m}:${s}`;
+
+      let cefr = "A2 (Cần củng cố nền tảng)";
+      if (pct >= 90) cefr = "C1 (Xuất sắc - Làm chủ ngữ pháp nâng cao)";
+      else if (pct >= 75) cefr = "B2 (Khá tốt - Nắm vững phần lớn cấu trúc)";
+      else if (pct >= 55) cefr = "B1 (Trung bình - Hay nhầm bẫy ngữ pháp)";
+      document.getElementById("cefrBadge").textContent = cefr;
+
+      // Render stats cards
+      const makeStatCard = (label, obj) => {
+        const p = obj.total ? Math.round((obj.ok / obj.total) * 100) : 0;
+        return `<div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+          <div class="text-xs text-slate-500 font-medium">${label}</div>
+          <div class="text-lg font-extrabold text-slate-900 mt-0.5">${obj.ok}/${obj.total} <span class="text-xs font-semibold text-indigo-600">(${p}%)</span></div>
+        </div>`;
+      };
+      document.getElementById("statsBreakdown").innerHTML =
+        makeStatCard("Present Perfect", stats.pp) +
+        makeStatCard("Gerunds & To-V", stats.gerund) +
+        makeStatCard("Mức độ Dễ", stats.easy) +
+        makeStatCard("Mức độ Trung bình", stats.medium) +
+        makeStatCard("Mức độ Khó", stats.hard);
+
+      generateOfflineAI(pct, stats, wrongQuestions);
+      renderReviewList("all");
+      updateHeaderBadges();
+    }
+
+    function generateOfflineAI(pct, stats, wrongQuestions) {
+      const box = document.getElementById("offlineAiAnalysis");
+      const tagMap = {
+        "since-for": "Phân biệt 'since' (mốc thời gian) và 'for' (khoảng thời gian)",
+        "pp-vs-ps": "Phân biệt Hiện tại hoàn thành với Quá khứ đơn (câu có 'yesterday', 'when'...)",
+        "been-vs-gone": "Phân biệt 'have been to' (đã đi và về) và 'have gone to' (đi chưa về)",
+        "passive-pp": "Thể bị động của Hiện tại hoàn thành (have/has been + V3)",
+        "inversion-pp": "Cấu trúc đảo ngữ với Never / Not only",
+        "sv-agreement-pp": "Sự hòa hợp Chủ ngữ – Động từ (Neither of, The number of vs A number of)",
+        "pp-vs-ppc": "Phân biệt Hiện tại hoàn thành đơn (nhấn mạnh số lượng/kết quả) và Tiếp diễn",
+        "verb-ing": "Động từ bắt buộc theo sau bởi V-ing (enjoy, avoid, suggest, mind...)",
+        "verb-to-v": "Động từ theo sau bởi To-V (decide, promise, refuse, manage...)",
+        "change-meaning": "Động từ thay đổi nghĩa khi đi với V-ing hoặc To-V (remember, stop, try, regret, go on)",
+        "prep-to-gerund": "Cạm bẫy giới từ 'to' + V-ing (look forward to, object to, be used to)",
+        "used-to": "Phân biệt 'used to + V0' và 'be used to + V-ing'",
+        "passive-gerund": "Thể bị động của Danh động từ (being + V3)",
+        "bare-inf": "Động từ nguyên mẫu không 'to' (make sb V0, would rather V0)"
+      };
+
+      let html = "";
+      if (wrongQuestions.length === 0) {
+        html += `<p>🏆 <strong>Tuyệt vời!</strong> Bạn đạt 100% điểm tuyệt đối! Bạn đã nắm rất chắc cả thì Hiện tại hoàn thành lẫn các cấu trúc Gerunds & To-Infinitives, kể cả các câu bẫy nâng cao.</p>`;
+      } else {
+        const ppRate = stats.pp.total ? stats.pp.ok / stats.pp.total : 1;
+        const gerRate = stats.gerund.total ? stats.gerund.ok / stats.gerund.total : 1;
+
+        html += `<p>📊 <strong>Đánh giá tổng quan:</strong> `;
+        if (ppRate < gerRate - 0.15) {
+          html += `Bạn đang yếu hơn ở phần <strong>The Present Perfect Tense</strong> (${stats.pp.ok}/${stats.pp.total} câu đúng). Hãy chú ý kỹ dấu hiệu nhận biết thời gian và khi nào cần chuyển sang Quá khứ đơn.</p>`;
+        } else if (gerRate < ppRate - 0.15) {
+          html += `Bạn đang yếu hơn ở phần <strong>Gerunds & To-Infinitives</strong> (${stats.gerund.ok}/${stats.gerund.total} câu đúng). Bạn cần ôn lại nhóm động từ đi với V-ing/To-V và các động từ đổi nghĩa.</p>`;
+        } else {
+          html += `Hai chuyên đề đang có tỷ lệ đúng tương đương nhau. Để bứt phá điểm số, bạn nên rà soát lại các câu ở mức độ ${stats.medium.ok < stats.medium.total ? 'Trung bình & ' : ''}Khó.</p>`;
+        }
+
+        // Liệt kê lỗi lặp lại theo tag
+        const tagCounts = {};
+        wrongQuestions.forEach(w => {
+          const t = w.q.tag || "other";
+          tagCounts[t] = (tagCounts[t] || 0) + 1;
+        });
+
+        const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        html += `<div><strong>🎯 Các điểm kiến thức bạn cần ôn ngay (dựa trên ${wrongQuestions.length} câu sai):</strong><ul class="list-disc pl-5 mt-1.5 space-y-1">`;
+        sortedTags.forEach(([tag, cnt]) => {
+          const desc = tagMap[tag] || `Nhóm cấu trúc: ${tag}`;
+          html += `<li>${desc} <span class="text-amber-300 font-semibold">(sai ${cnt} câu)</span></li>`;
+        });
+        html += `</ul></div>`;
+      }
+
+      box.innerHTML = html;
+    }
+
+    function renderReviewList(filter) {
+      const container = document.getElementById("reviewList");
+      container.innerHTML = "";
+
+      currentQuiz.forEach((q, idx) => {
+        const ok = isCorrectAnswer(idx);
+        if (filter === "wrong" && ok) return;
+
+        const userVal = userAnswers[idx];
+        const userText = q.type === "mc"
+          ? (userVal !== null ? q.opts[userVal] : "(Bỏ trống)")
+          : (userVal ? userVal : "(Bỏ trống)");
+        const rightText = q.type === "mc" ? q.opts[q.ans] : q.ansText.join(" / ");
+
+        const div = document.createElement("div");
+        div.className = `p-4 rounded-xl border ${ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}`;
+        div.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-200">Câu ${idx + 1} • ${q.topic === 'pp' ? 'Present Perfect' : 'Gerunds & To-V'} • ${q.level.toUpperCase()}</span>
+            <span class="text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${ok ? '✅ Đúng' : '❌ Sai'}</span>
+          </div>
+          <p class="font-semibold text-slate-900 mb-2">${escapeHtml(q.q)}</p>
+          <div class="text-sm space-y-1">
+            <p>Bạn chọn: <span class="font-semibold ${ok ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(userText)}</span></p>
+            ${!ok ? `<p>Đáp án đúng: <span class="font-bold text-emerald-700">${escapeHtml(rightText)}</span></p>` : ''}
+            <p class="text-slate-600 text-xs pt-1 leading-relaxed">💡 <strong>Giải thích:</strong> ${escapeHtml(q.exp)}</p>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      if (container.innerHTML === "") {
+        container.innerHTML = `<p class="text-sm text-emerald-700 font-semibold">Không có câu sai nào!</p>`;
+      }
+    }
+
+    function filterReview(mode) { renderReviewList(mode); }
+
+    // =========================================================
+    // 6. TÍCH HỢP GEMINI AI (PHÂN TÍCH SÂU + SINH CÂU HỎI MỚI)
+    // =========================================================
+    async function callGemini(promptText, expectJson = false) {
+      const apiKey = localStorage.getItem("gemini_api_key");
+      if (!apiKey) throw new Error("NO_KEY");
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: expectJson
+          ? { temperature: 0.85, responseMimeType: "application/json" }
+          : { temperature: 0.7 }
+      };
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err?.error?.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    }
+
+    async function runGeminiReview() {
+      const box = document.getElementById("geminiAiAnalysis");
+      const btn = document.getElementById("btnDeepAI");
+      const wrongList = [];
+      let correctCount = 0;
+
+      currentQuiz.forEach((q, idx) => {
+        if (isCorrectAnswer(idx)) correctCount++;
+        else {
+          const u = q.type === "mc" ? (userAnswers[idx] !== null ? q.opts[userAnswers[idx]] : "Bỏ trống") : (userAnswers[idx] || "Bỏ trống");
+          const r = q.type === "mc" ? q.opts[q.ans] : q.ansText[0];
+          wrongList.push(`- Câu: "${q.q}" | Học viên chọn: "${u}" | Đúng: "${r}"`);
+        }
+      });
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Gemini AI đang phân tích...";
+      box.classList.remove("hidden");
+      box.textContent = "Đang gửi dữ liệu bài làm cho gia sư Gemini AI...";
+
+      const prompt = `Bạn là gia sư tiếng Anh chuyên nghiệp. Học viên vừa làm bài kiểm tra 20 câu về "The Present Perfect Tense" và "Gerunds & To-Infinitives" với kết quả ${correctCount}/${currentQuiz.length}.
+Các câu làm sai của học viên:
+${wrongList.length ? wrongList.join("\n") : "Không sai câu nào (100%)."}
+
+Hãy nhận xét bằng tiếng Việt rõ ràng, thân thiện gồm 3 phần ngắn gọn:
+1. Đánh giá điểm mạnh và lỗ hổng ngữ pháp cốt lõi từ những lỗi sai trên.
+2. Mẹo ghi nhớ nhanh (memory hack) cho 1-2 lỗi dễ nhầm nhất.
+3. Cho 2 câu ví dụ ngắn kèm đáp án để học viên luyện lại ngay lỗi yếu nhất.`;
+
+      try {
+        const reply = await callGemini(prompt, false);
+        box.textContent = reply;
+      } catch (e) {
+        if (e.message === "NO_KEY") {
+          box.textContent = "⚠️ Bạn chưa nhập Gemini API Key ở Trang chủ. Hãy quay lại Trang chủ nhập Key miễn phí để dùng tính năng Gia sư AI 1-1 nhé!";
+        } else {
+          box.textContent = `❌ Lỗi kết nối Gemini AI: ${e.message}`;
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Hỏi Gemini AI phân tích sâu 1-1";
+      }
+    }
+
+    async function generateWithAI() {
+      const apiKey = localStorage.getItem("gemini_api_key");
+      if (!apiKey) {
+        return alert("Vui lòng nhập và lưu Gemini API Key trước để AI sinh thêm câu hỏi mới!");
+      }
+
+      const btn = document.getElementById("btnAiGen");
+      const status = document.getElementById("aiGenStatus");
+      btn.disabled = true;
+      btn.textContent = "⏳ AI đang soạn 20 câu hỏi mới...";
+      status.classList.remove("hidden");
+      status.textContent = "Đang kết nối Gemini AI, vui lòng đợi 5-10 giây...";
+
+      const startId = Date.now();
+      const prompt = `Tạo chính xác 20 câu hỏi luyện tập ngữ pháp tiếng Anh HOÀN TOÀN MỚI (10 câu về "pp" - Present Perfect Tense, 10 câu về "gerund" - Gerunds & To-Infinitives).
+Đa dạng độ khó: 6 "easy", 8 "medium", 6 "hard".
+Gồm 15 câu trắc nghiệm ("mc") và 5 câu điền từ/chia động từ ("fill").
+Trả về một mảng JSON hợp lệ (KHÔNG bọc markdown) với cấu trúc mỗi phần tử:
+- Với "mc": {"topic":"pp"|"gerund","level":"easy"|"medium"|"hard","type":"mc","tag":"pp-vs-ps"|"since-for"|"change-meaning"|...,"q":"Câu có _______","opts":["A","B","C","D"],"ans":0,"exp":"Giải thích tiếng Việt ngắn gọn"}
+- Với "fill": {"topic":"pp"|"gerund","level":"easy"|"medium"|"hard","type":"fill","tag":"...","q":"Câu có (verb) ___________","ansText":["đáp án chuẩn"],"exp":"Giải thích tiếng Việt ngắn gọn"}`;
+
+      try {
+        const raw = await callGemini(prompt, true);
+        const cleaned = raw.replace(/```json|```/g, "").trim();
+        const items = JSON.parse(cleaned);
+        if (!Array.isArray(items) || items.length === 0) throw new Error("Dữ liệu AI trả về chưa đúng định dạng.");
+
+        const formatted = items.map((item, idx) => ({
+          ...item,
+          id: startId + idx
+        }));
+
+        customBank = [...customBank, ...formatted];
+        localStorage.setItem("eng_custom_bank", JSON.stringify(customBank));
+        updateHeaderBadges();
+        status.textContent = `✅ Đã thêm ${formatted.length} câu hỏi mới vào kho! Tổng kho hiện có ${getFullBank().length} câu.`;
+      } catch (e) {
+        status.textContent = `❌ Không thể tạo câu mới: ${e.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🤖 AI Sinh 20 câu mới tinh vào kho";
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
